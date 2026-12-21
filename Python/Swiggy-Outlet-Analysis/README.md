@@ -3,7 +3,7 @@
 
 ### Exploratory Data Analysis (EDA) - A Python-Based Data Analytics Project
 
-An Exploratory Data Analysis project using **Python, Pandas and NumPy** to analyse Swiggy restaurant outlet data in Bangalore. The project explores restaurant distribution, customer ratings, pricing patterns and affordable restaurant options through data cleaning, analysis and visualization.
+An Exploratory Data Analysis project using **Python and it's libraries** to analyse Swiggy restaurant outlet data in Bangalore. The project explores restaurant distribution, customer ratings, pricing patterns and affordable restaurant options through data cleaning, analysis and visualization.
 
 ---
 
@@ -216,7 +216,6 @@ The code snippets above provide a brief overview of the Python concepts and anal
 | File | Description |
 |---|---|
 | `SwiggyDataAnalysis.ipynb` | Complete Python analysis and visualizations. |
-| `SwiggyDataAnalysis.html` | Browser-friendly version of the notebook. |
 | `Swiggy Bangalore Outlet Details.csv` | Dataset used for the analysis. |
 | `requirements.txt` | Required Python libraries. |
 | `README.md` | Project overview and documentation. |
@@ -227,7 +226,6 @@ The code snippets above provide a brief overview of the Python concepts and anal
 Swiggy-Outlet-Data-Analysis/
 ├── README.md
 ├── SwiggyDataAnalysis.ipynb
-├── SwiggyDataAnalysis.html
 ├── Swiggy Bangalore Outlet Details.csv
 └── requirements.txt
 ```
