@@ -1,39 +1,36 @@
 
-# 📊 Data Analytics Portfolio
+# 🐍 Python Analysis Projects
 
-### Exploring Data Through Python, SQL, Excel & Power BI
+### A Collection of Data Analytics Projects Using Python
 
-Welcome to my Data Analytics Portfolio! This repository showcases my learning journey and practical projects in data analytics, focusing on data cleaning, exploration, visualization and business intelligence.
+Welcome to my Python Analysis Projects repository! This repository showcases my practical work and learning journey in data analytics using Python, with a focus on data cleaning, exploratory data analysis, data manipulation and visualization.
+
+---
 
 ## 🛠️ Tools & Technologies
 
-- **Python:** Pandas, NumPy, Matplotlib, Seaborn, Plotly
-- **SQL:** Data querying and manipulation
-- **Microsoft Excel:** Data cleaning, analysis and visualization
-- **Power BI:** Interactive dashboards and business intelligence
+- **Python** – Programming and data analysis
+- **Pandas** – Data manipulation and analysis
+- **NumPy** – Numerical operations
+- **Matplotlib & Seaborn** – Data visualization
+- **Plotly** – Interactive visualizations
+- **Jupyter Notebook** – Interactive coding and analysis
 
-## 📁 Projects
+---
 
-### 🐍 Python
+## 📊 Projects
 
 | Project | Description |
 |---|---|
-| [Swiggy Bangalore Outlet Data Analysis](Python/Swiggy-Outlet-Analysis/) | Exploratory Data Analysis of restaurant ratings, pricing patterns and location-wise outlet distribution in Bangalore. |
+| [Swiggy Bangalore Outlet Data Analysis](Python/Swiggy-Outlet-Analysis/) | Exploratory analysis of restaurant ratings, pricing patterns and location-wise outlet distribution in Bangalore. |
 
-### 🗄️ SQL
-*Projects coming soon.*
+---
 
-### 📈 Excel
-*Projects coming soon.*
+## 🎯 About This Repository
 
-### 📊 Power BI
-*Projects coming soon.*
+The purpose of this repository is to apply Python concepts to practical datasets, develop analytical thinking and build hands-on experience in data analytics.
 
-## 🎯 About This Portfolio
-
-This portfolio is a collection of practical projects developed to strengthen my analytical, technical and problem-solving skills through hands-on experience with real-world datasets.
-
-More projects and analyses will be added as I continue learning.
+More projects will be added as I continue learning and exploring different areas of data analysis.
 
 ---
 
