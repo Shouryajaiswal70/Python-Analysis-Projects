@@ -62,22 +62,26 @@ After removing records with missing CustomerID values, duplicate records and can
 
 Pandas and NumPy are used for data manipulation and numerical operations, while Matplotlib and Seaborn are used for data visualization.
 
-    import numpy as np
-    import pandas as pd
-    import matplotlib.pyplot as plt
-    import seaborn as sns
+~~~python
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+~~~
 
 ### 2. Data Loading and Exploration
 
 The dataset is loaded into a Pandas DataFrame using `read_csv()`. Initial exploration helps understand its structure, dimensions, columns, data types and statistical summary.
 
-    df = pd.read_csv('data.csv', encoding='latin1')
+~~~python
+df = pd.read_csv('data.csv', encoding='latin1')
 
-    df.head()
-    df.shape
-    df.columns
-    df.info()
-    df.describe()
+df.head()
+df.shape
+df.columns
+df.info()
+df.describe()
+~~~
 
 ### 3. Data Cleaning and Preprocessing
 
@@ -85,18 +89,24 @@ The dataset is checked for missing values and duplicate records.
 
 Rows with missing CustomerID values are removed because customer-level analysis is part of the project.
 
-    df.isnull().sum()
-    df.duplicated().sum()
+~~~python
+df.isnull().sum()
+df.duplicated().sum()
 
-    df = df.dropna(subset=['CustomerID'])
+df = df.dropna(subset=['CustomerID'])
+~~~
 
 Duplicate records are removed to avoid counting repeated transaction entries.
 
-    df = df.drop_duplicates()
+~~~python
+df = df.drop_duplicates()
+~~~
 
 Cancelled invoices are identified by the letter `C` in the InvoiceNo column and excluded from the analysis.
 
-    df = df[~df['InvoiceNo'].str.contains('C')]
+~~~python
+df = df[~df['InvoiceNo'].str.contains('C')]
+~~~
 
 After these cleaning steps, the dataset contains **392,732 records**.
 
@@ -106,83 +116,103 @@ The InvoiceDate column is converted into a datetime format to extract useful tim
 
 New columns are created for month, year and day of the week.
 
-    df['InvoiceDate'] = pd.to_datetime(df['InvoiceDate'])
+~~~python
+df['InvoiceDate'] = pd.to_datetime(df['InvoiceDate'])
 
-    df['Month'] = df['InvoiceDate'].dt.month
-    df['year'] = df['InvoiceDate'].dt.year
-    df['Day'] = df['InvoiceDate'].dt.day_name()
+df['Month'] = df['InvoiceDate'].dt.month
+df['year'] = df['InvoiceDate'].dt.year
+df['Day'] = df['InvoiceDate'].dt.day_name()
+~~~
 
 A new Revenue column is calculated by multiplying Quantity by UnitPrice.
 
-    df['Revenue'] = df['Quantity'] * df['UnitPrice']
+~~~python
+df['Revenue'] = df['Quantity'] * df['UnitPrice']
+~~~
 
 ### 5. Revenue and Sales Analysis
 
 The total revenue is calculated by adding the revenue generated from all transaction records.
 
-    total_revenue = df["Revenue"].sum()
+~~~python
+total_revenue = df["Revenue"].sum()
 
-    print("Total revenue:", total_revenue)
+print("Total revenue:", total_revenue)
+~~~
 
 Monthly revenue is calculated by grouping transaction records according to the Month column.
 
-    monthly_sales = df.groupby('Month')['Revenue'].sum()
+~~~python
+monthly_sales = df.groupby('Month')['Revenue'].sum()
 
-    print("Monthly Sales", monthly_sales)
+print("Monthly Sales", monthly_sales)
+~~~
 
 The top five months are then identified based on revenue.
 
-    monthly_sales = (
-        df.groupby('Month')['Revenue']
-        .sum()
-        .sort_values(ascending=True)
-        .tail(5)
-    )
+~~~python
+monthly_sales = (
+    df.groupby('Month')['Revenue']
+    .sum()
+    .sort_values(ascending=True)
+    .tail(5)
+)
+~~~
 
 Day-wise revenue is analysed to understand how sales vary across different days of the week.
 
-    daily_sales = (
-        df.groupby('Day')['Revenue']
-        .sum()
-        .sort_values(ascending=False)
-    )
+~~~python
+daily_sales = (
+    df.groupby('Day')['Revenue']
+    .sum()
+    .sort_values(ascending=False)
+)
+~~~
 
 ### 6. Country-Wise and Product-Wise Analysis
 
 The dataset contains transactions from multiple countries. Grouping revenue by country helps identify the highest-revenue markets.
 
-    top_country = (
-        df.groupby('Country')['Revenue']
-        .sum()
-        .sort_values(ascending=False)
-        .head(10)
-    )
+~~~python
+top_country = (
+    df.groupby('Country')['Revenue']
+    .sum()
+    .sort_values(ascending=False)
+    .head(10)
+)
+~~~
 
 Product performance is analysed by grouping revenue according to product descriptions.
 
-    top_product = (
-        df.groupby('Description')['Revenue']
-        .sum()
-        .sort_values(ascending=False)
-        .head(10)
-    )
+~~~python
+top_product = (
+    df.groupby('Description')['Revenue']
+    .sum()
+    .sort_values(ascending=False)
+    .head(10)
+)
+~~~
 
 ### 7. Customer Analysis
 
 Customer-wise revenue is calculated to identify the top 20 customers based on their total revenue contribution.
 
-    top_customer = (
-        df.groupby('CustomerID')['Revenue']
-        .sum()
-        .sort_values(ascending=False)
-        .head(20)
-    )
+~~~python
+top_customer = (
+    df.groupby('CustomerID')['Revenue']
+    .sum()
+    .sort_values(ascending=False)
+    .head(20)
+)
+~~~
 
 The `value_counts()` function is also used to examine the frequency of transaction records associated with each customer.
 
-    repeated_customer = df['CustomerID'].value_counts()
+~~~python
+repeated_customer = df['CustomerID'].value_counts()
 
-    print(repeated_customer)
+print(repeated_customer)
+~~~
 
 ### 8. Data Visualization
 
@@ -190,37 +220,45 @@ Matplotlib is used to visualize the results of the analysis through bar charts a
 
 **Country-Wise Revenue**
 
-    top_country.plot(kind='bar', color='orange', zorder=2)
+~~~python
+top_country.plot(kind='bar', color='orange', zorder=2)
 
-    plt.title("Top 10 Countries")
-    plt.grid()
-    plt.show()
+plt.title("Top 10 Countries")
+plt.grid()
+plt.show()
+~~~
 
 **Product-Wise Revenue**
 
-    top_product.plot(kind='bar', color='pink', zorder=2)
+~~~python
+top_product.plot(kind='bar', color='pink', zorder=2)
 
-    plt.title("Top 10 Products")
-    plt.grid()
-    plt.show()
+plt.title("Top 10 Products")
+plt.grid()
+plt.show()
+~~~
 
 **Monthly Sales**
 
-    monthly_sales.plot(
-        kind='line',
-        marker='o',
-        markerfacecolor='red'
-    )
+~~~python
+monthly_sales.plot(
+    kind='line',
+    marker='o',
+    markerfacecolor='red'
+)
 
-    plt.grid()
-    plt.show()
+plt.grid()
+plt.show()
+~~~
 
 **Day-Wise Revenue**
 
-    daily_sales.plot(kind='bar', color='purple', zorder=2)
+~~~python
+daily_sales.plot(kind='bar', color='purple', zorder=2)
 
-    plt.grid()
-    plt.show()
+plt.grid()
+plt.show()
+~~~
 
 These visualizations help compare revenue across countries, products, months and days.
 
