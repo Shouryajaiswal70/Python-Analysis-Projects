@@ -1,6 +1,0 @@
-Pandas
-Numpy
-Matplotlib
-Seaborn
-Plotly
-Jupyter
