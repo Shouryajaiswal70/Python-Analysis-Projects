@@ -55,8 +55,8 @@ The dataset contains **118 records and 5 columns**.
 Pandas and NumPy are used for data manipulation and numerical operations, while Matplotlib, Seaborn and Plotly are used for visualization.
 
 ```python
-import numpy as np
 import pandas as pd
+import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 import plotly.express as px
@@ -79,6 +79,12 @@ swiggy.describe()
 ### 3. Data Cleaning and Preprocessing
 
 Missing rating values represented by `--` are handled as missing numerical values. The rating column is converted into a numeric format.
+
+```python
+swiggy['Rating'] = pd.to_numeric(
+    swiggy['Rating'].replace('--', np.nan)
+)
+```
 
 The ₹ symbol is removed from the cost column, and the values are converted into integers for numerical analysis.
 
@@ -139,6 +145,16 @@ affordable.sort_values(
 
 Plotly is used to create an interactive scatter plot to explore the relationship between restaurant ratings and cost.
 
+```python
+px.scatter(
+    restaurant,
+    x='Rating',
+    y='Cost_for_Two',
+    color='Rating',
+    size='Cost_for_Two'
+)
+```
+
 Each point represents a restaurant, helping visualize how ratings and pricing vary across the selected restaurants.
 
 ---
@@ -160,9 +176,7 @@ The project includes:
 - Handling Missing Values
 - Pandas DataFrame Operations
 - Data Filtering and Sorting
-- Value Counts and Descriptive Statistics
-- Data Type Conversion
-- Grouping and Aggregation
+- Descriptive Statistics
 - Data Visualization
 - Exploratory Data Analysis (EDA)
 
@@ -181,7 +195,17 @@ The project includes:
 
 This project was developed to gain practical experience in Exploratory Data Analysis using Python. It helped strengthen my understanding of Pandas, NumPy, data cleaning, data manipulation, statistical exploration and visualization.
 
-It also provided hands-on experience in analysing restaurant outlet data and interpreting patterns through visual representations.
+It also provided hands-on experience in analysing real-world-style business data and interpreting patterns through visual representations.
+
+---
+
+## 💻 Complete Code
+
+The code snippets above provide a brief overview of the Python concepts and analysis used in this project.
+
+**For the complete analysis and original implementation, open:**
+
+`SwiggyDataAnalysis.ipynb`
 
 ---
 
@@ -190,6 +214,7 @@ It also provided hands-on experience in analysing restaurant outlet data and int
 | File | Description |
 |---|---|
 | `SwiggyDataAnalysis.ipynb` | Complete Python analysis and visualizations. |
+| `SwiggyDataAnalysis.html` | Browser-friendly version of the notebook. |
 | `Swiggy Bangalore Outlet Details.csv` | Dataset used for the analysis. |
 | `requirements.txt` | Required Python libraries. |
 | `README.md` | Project overview and documentation. |
@@ -200,6 +225,7 @@ It also provided hands-on experience in analysing restaurant outlet data and int
 Swiggy-Outlet-Data-Analysis/
 ├── README.md
 ├── SwiggyDataAnalysis.ipynb
+├── SwiggyDataAnalysis.html
 ├── Swiggy Bangalore Outlet Details.csv
 └── requirements.txt
 ```
@@ -209,5 +235,3 @@ Swiggy-Outlet-Data-Analysis/
 **Project Type:** Exploratory Data Analysis (EDA)  
 **Domain:** Food & Restaurant Industry  
 **Tools:** Python, Pandas, NumPy, Matplotlib, Seaborn, Plotly
-
-**Created as a Data Analytics practice project.**
