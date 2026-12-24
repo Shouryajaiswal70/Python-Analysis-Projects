@@ -214,7 +214,6 @@ The code snippets above provide a brief overview of the Python concepts and anal
 | File | Description |
 |---|---|
 | `SwiggyDataAnalysis.ipynb` | Complete Python analysis and visualizations. |
-| `SwiggyDataAnalysis.html` | Browser-friendly version of the notebook. |
 | `Swiggy Bangalore Outlet Details.csv` | Dataset used for the analysis. |
 | `requirements.txt` | Required Python libraries. |
 | `README.md` | Project overview and documentation. |
@@ -225,7 +224,6 @@ The code snippets above provide a brief overview of the Python concepts and anal
 Swiggy-Outlet-Data-Analysis/
 ├── README.md
 ├── SwiggyDataAnalysis.ipynb
-├── SwiggyDataAnalysis.html
 ├── Swiggy Bangalore Outlet Details.csv
 └── requirements.txt
 ```
