@@ -22,7 +22,9 @@ Welcome to my Python Analysis Projects repository! This repository showcases my 
 
 | Project | Description |
 |---|---|
-| [Swiggy Bangalore Outlet Data Analysis](Python/Swiggy-Outlet-Analysis/) | Exploratory analysis of restaurant ratings, pricing patterns and location-wise outlet distribution in Bangalore. |
+| [Swiggy Bangalore Outlet Data Analysis](Swiggy-Outlet-Analysis/) | Exploratory analysis of restaurant ratings, pricing patterns and location-wise outlet distribution in Bangalore. |
+| [Retail Sales Analysis](Python/Retail-Sales-Analysis/) | Exploratory analysis of retail transaction data to identify sales patterns across countries, products, customers and months. |
+
 
 ---
 
