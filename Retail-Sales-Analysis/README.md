@@ -337,12 +337,14 @@ The code snippets above provide a brief overview of the Python concepts and anal
 | `requirements.txt` | Required Python libraries. |
 | `README.md` | Project overview and documentation. |
 
+> **Note:** The dataset is provided in compressed GZIP format to reduce file size. Download and extract `data.csv.gz` before running the notebook.
+
 ### Folder Structure
 
     Retail-Sales-Analysis/
     ├── README.md
     ├── RetailSaleAnalysis.ipynb
-    ├── data.csv
+    ├── data.csv.gz
     └── requirements.txt
 
 ---
